@@ -1,0 +1,14 @@
+{
+  "name": "ai-frontend-playground",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev:stage1": "pnpm --parallel --filter \"./stages/01-stage-1-server\" --filter \"./stages/01-stage-1-web\" dev",
+    "dev:stage2": "pnpm --parallel --filter \"./stages/02-stage-2-server\" --filter \"./stages/02-stage-2-web\" dev",
+    "dev": "pnpm dev:stage2",
+    "test:stage1": "node stages/01-stage-1-server/src/selftest.js",
+    "test:stage2": "node stages/02-stage-2-server/src/selftest.js",
+    "typecheck": "node node_modules/vue-tsc/bin/vue-tsc.js --noEmit -p stages/01-stage-1-web/tsconfig.json && node node_modules/vue-tsc/bin/vue-tsc.js --noEmit -p stages/02-stage-2-web/tsconfig.json"
+  }
+}

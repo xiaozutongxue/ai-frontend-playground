@@ -1,0 +1,17 @@
+packages:
+  - stages/01-stage-1-server
+  - stages/01-stage-1-web
+  - stages/02-stage-2-server
+  - stages/02-stage-2-web
+
+# 扁平化 node_modules，避免 openai/node-fetch 这类传递依赖在 isolated 布局下解析失败
+nodeLinker: hoisted
+
+allowBuilds:
+  esbuild: true
+
+minimumReleaseAgeExclude:
+  - '@ai-sdk/gateway@4.0.143'
+  - '@ai-sdk/vue@4.0.170'
+  - ai@7.0.170
+  - '@ai-sdk/openai@4.0.115'
