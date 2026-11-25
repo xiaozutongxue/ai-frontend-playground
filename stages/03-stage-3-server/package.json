@@ -1,0 +1,19 @@
+{
+  "name": "stage-3-server",
+  "private": true,
+  "version": "0.3.0",
+  "type": "module",
+  "scripts": {
+    "dev": "node --watch src/index.js",
+    "start": "node src/index.js",
+    "selftest": "node src/selftest.js"
+  },
+  "dependencies": {
+    "@ai-sdk/openai": "^4.0.115",
+    "ai": "^7.0.170",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "zod": "^3.25.76"
+  }
+}

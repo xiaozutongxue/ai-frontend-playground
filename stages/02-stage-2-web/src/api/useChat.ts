@@ -103,6 +103,7 @@ function toUiMessage(message: UIMessage): UiMessage {
     status: 'done',
   }
 
+  console.log('[useChat] toUiMessage', message) 
   for (const part of message.parts ?? []) {
     switch (part.type) {
       case 'text':

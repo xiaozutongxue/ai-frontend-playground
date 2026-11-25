@@ -1,0 +1,142 @@
+[
+  {
+    "id": "q01",
+    "q": "订单 20241112 的物流信息是什么？",
+    "expectedSources": ["orders"],
+    "expectedKeywords": ["20241112"],
+    "note": "订单号精确匹配 —— 纯向量检索会漏，必须靠 BM25 兜住"
+  },
+  {
+    "id": "q02",
+    "q": "订单 20241113 的金额和状态是什么？",
+    "expectedSources": ["orders"],
+    "expectedKeywords": ["20241113"],
+    "note": "订单号精确匹配"
+  },
+  {
+    "id": "q03",
+    "q": "20241115 这单发的是什么商品？",
+    "expectedSources": ["orders"],
+    "expectedKeywords": ["20241115"],
+    "note": "订单号去掉前缀，纯数字查询"
+  },
+  {
+    "id": "q04",
+    "q": "订单 20241120 的承运单号是多少？",
+    "expectedSources": ["orders"],
+    "expectedKeywords": ["20241120"],
+    "note": "订单号精确匹配"
+  },
+  {
+    "id": "q05",
+    "q": "订单 20241201 什么时候发货的？",
+    "expectedSources": ["orders"],
+    "expectedKeywords": ["20241201"],
+    "note": "订单号精确匹配"
+  },
+  {
+    "id": "q06",
+    "q": "退款政策是怎么规定的？",
+    "expectedSources": ["policy"],
+    "expectedKeywords": ["退款"],
+    "note": "纯语义召回 —— 主力测试向量检索"
+  },
+  {
+    "id": "q07",
+    "q": "买了之后不想要了能退吗？",
+    "expectedSources": ["policy"],
+    "expectedKeywords": ["无理由"],
+    "note": "口语化表达，测语义泛化"
+  },
+  {
+    "id": "q08",
+    "q": "退货的流程是什么？",
+    "expectedSources": ["policy"],
+    "expectedKeywords": ["退货"],
+    "note": "流程类问题"
+  },
+  {
+    "id": "q09",
+    "q": "退款大概几天能到账？",
+    "expectedSources": ["policy"],
+    "expectedKeywords": ["工作日"],
+    "note": "时效类问题"
+  },
+  {
+    "id": "q10",
+    "q": "商品有问题想换一个怎么处理？",
+    "expectedSources": ["policy"],
+    "expectedKeywords": ["换货"],
+    "note": "换货流程"
+  },
+  {
+    "id": "q11",
+    "q": "换货有次数限制吗？",
+    "expectedSources": ["policy"],
+    "expectedKeywords": ["换货"],
+    "note": "换货次数"
+  },
+  {
+    "id": "q12",
+    "q": "运费怎么算？包邮吗？",
+    "expectedSources": ["policy"],
+    "expectedKeywords": ["运费"],
+    "note": "物流运费"
+  },
+  {
+    "id": "q13",
+    "q": "多久能送到？配送时效是多久？",
+    "expectedSources": ["policy"],
+    "expectedKeywords": ["配送"],
+    "note": "配送时效"
+  },
+  {
+    "id": "q14",
+    "q": "可以开发票吗？",
+    "expectedSources": ["policy"],
+    "expectedKeywords": ["发票"],
+    "note": "发票问题"
+  },
+  {
+    "id": "q15",
+    "q": "E_RATE_429 是什么意思？",
+    "expectedSources": ["orders"],
+    "expectedKeywords": ["E_RATE_429"],
+    "note": "错误码精确匹配"
+  },
+  {
+    "id": "q16",
+    "q": "E_STOCK_409 怎么处理？",
+    "expectedSources": ["orders"],
+    "expectedKeywords": ["E_STOCK_409"],
+    "note": "错误码精确匹配"
+  },
+  {
+    "id": "q17",
+    "q": "接口报 401 是哪个错误码？",
+    "expectedSources": ["orders"],
+    "expectedKeywords": ["401"],
+    "note": "数字错误码（向量检索容易漏，靠 BM25）"
+  },
+  {
+    "id": "q18",
+    "q": "参数校验不通过是什么错误码？",
+    "expectedSources": ["orders"],
+    "expectedKeywords": ["E_PARAM_400"],
+    "note": "语义 + 错误码双重要求"
+  },
+  {
+    "id": "q19",
+    "q": "客服投诉怎么联系？",
+    "expectedSources": ["policy"],
+    "expectedKeywords": ["投诉"],
+    "note": "客服与投诉"
+  },
+  {
+    "id": "q20",
+    "q": "北京地区的订单有哪些？",
+    "expectedSources": ["orders"],
+    "expectedKeywords": ["北京"],
+    "note": "城市名精确匹配 —— 同时测了「不要带市字」这类边界"
+  }
+]

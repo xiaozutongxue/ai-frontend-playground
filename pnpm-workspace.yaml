@@ -3,6 +3,8 @@ packages:
   - stages/01-stage-1-web
   - stages/02-stage-2-server
   - stages/02-stage-2-web
+  - stages/03-stage-3-server
+  - stages/03-stage-3-web
 
 # 扁平化 node_modules，避免 openai/node-fetch 这类传递依赖在 isolated 布局下解析失败
 nodeLinker: hoisted

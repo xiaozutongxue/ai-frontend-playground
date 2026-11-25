@@ -62,7 +62,6 @@ chatRouter.post('/chat', async (req, res) => {
   try {
     // UI Message -> Model Message（SDK 提供）
     const modelMessages = await convertToModelMessages(messages)
-
     const result = streamText({
       model: getModel(),
       system: SYSTEM_PROMPT,
@@ -87,7 +86,12 @@ chatRouter.post('/chat', async (req, res) => {
         console.error('[chat] stream error:', error)
       },
     })
-
+const spy = result.stream.pipeThrough(new TransformStream({
+  transform(chunk, ctrl) {
+    console.log('[内部chunk]', JSON.stringify(chunk))
+    ctrl.enqueue(chunk)
+  }
+}))
     // ★ 关键两行：把内部流转成「标准 UI Message Stream」并写回 HTTP 响应
     //
     //   toUIMessageStream({ stream })  → ReadableStream<UIMessageChunk>
